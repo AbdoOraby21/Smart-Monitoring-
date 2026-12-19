@@ -1,4 +1,8 @@
-"""Member F - Numerical integration (Lecture 7). Hand-written, NumPy only."""
+"""Member F - Numerical integration (Lecture 7). Hand-written, NumPy only.
+
+Both rules approximate the accumulated energy E = integral of P(t) dt [kWh],
+with P in kW and t in hours.
+"""
 import numpy as np
 
 
@@ -15,14 +19,21 @@ def _check(x, y):
     return x, y, h
 
 
-def trapz(x, y):
-    """Composite trapezoidal rule (works for non-uniform spacing)."""
+def trapz(x, y) -> float:
+    """Composite trapezoidal rule, E = sum h_i (y_i + y_{i+1}) / 2.
+
+    Works for non-uniform spacing; error is O(h^2), exact for a straight line.
+    """
     x, y, h = _check(x, y)
     return float(np.sum(h * (y[:-1] + y[1:]) / 2))
 
 
-def simpson(x, y):
-    """Composite Simpson 1/3: equal spacing and an EVEN number of intervals."""
+def simpson(x, y) -> float:
+    """Composite Simpson 1/3, E = h/3 [y0 + yn + 4*sum(odd) + 2*sum(even)].
+
+    Needs equal spacing and an EVEN number of intervals; error is O(h^4),
+    exact up to a cubic.
+    """
     x, y, h = _check(x, y)
     if not np.allclose(h, h[0]):
         raise ValueError("Simpson needs equally spaced x values")
