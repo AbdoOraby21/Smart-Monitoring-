@@ -32,6 +32,7 @@ def rk4_solve(f, t0, y0, h, t_end):
     y = np.empty(steps + 1)
     y[0] = y0
     for i in range(steps):
+        # RK4 uses four slope estimates to update the temperature at each time step.
         k1 = f(t[i], y[i])
         k2 = f(t[i] + h / 2, y[i] + h * k1 / 2)
         k3 = f(t[i] + h / 2, y[i] + h * k2 / 2)
