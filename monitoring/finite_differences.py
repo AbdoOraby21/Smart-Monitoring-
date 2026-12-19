@@ -1,4 +1,4 @@
-"""Member E - Finite differences (Lecture 6)."""
+"""Member E( Abdallah Hussien ) - Finite differences (Lecture 6)."""
 
 
 def _check_h(h):
