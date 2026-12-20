@@ -16,7 +16,7 @@ A Python tool that takes raw power consumption readings `P(t)` in **kW** and coo
 | # | Module | File | Functions | Role |
 |---|--------|------|-----------|------|
 | 1 | Error Report | `monitoring/error_analysis.py` | `report_error` | Computes Absolute / Relative / Percentage error and evaluates acceptance against tolerance |
-| 2 | Linear Interpolation | `monitoring/interpolation.py` | `interpolate` | Estimates missing values (interpolation), distinguishes them from extrapolation, and rejects duplicate `x` values |
+| 2 | Linear Interpolation | `monitoring/interpolation.py` | `interpolate` | Estimates missing values  (interpolation), distinguishes them from extrapolation, and rejects duplicate `x` values |
 | 3 | Least Squares | `monitoring/least_squares.py` | `line_fit` | Fits the trend line `P = a + b t` along with residuals and SSE |
 | 4 | Root Finding | `monitoring/root_finding.py` | `bisection`, `newton` | Finds the timestamp when `T(t) = T_safe`, and rejects brackets without a sign change |
 | 5 | Finite Differences | `monitoring/finite_differences.py` | `forward_diff`, `backward_diff`, `central_diff`, `second_central_diff` | Estimates rates of change and rejects `h <= 0` |
