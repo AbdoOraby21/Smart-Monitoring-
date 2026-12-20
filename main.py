@@ -8,6 +8,7 @@ from monitoring.analysis import run_all
 
 def fmt(v, n=4):
     return "None" if v is None else f"{v:.{n}f}"
+    
 
 
 def main():
