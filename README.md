@@ -49,3 +49,13 @@ csc4104/
 │   └── test_pipeline.py       # Integration tests and end-to-end main execution tests
 ├── plots/                     # Generated visual figures
 └── results/results.json       # Numerical outputs referenced in the report and presentation
+```
+
+## 4. How to Run
+
+```bash
+pip install -r requirements.txt
+python main.py             # runs all modules and saves results/results.json
+python generate_plots.py   # generates the figures inside plots/
+pytest tests/              # runs the unit and integration tests
+```
